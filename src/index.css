@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --color-soft-blue: #AFC4D8;
+  --color-dusty-blue: #8FA9C4;
+  --color-mist-grey: #E8EDF2;
+  --color-light-grey: #F4F6F8;
+  --color-pure-white: #FFFFFF;
+  --color-slate-blue: #647D96;
+  --color-dark-navy: #34465A;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    color: #34465A;
+    background-color: #F4F6F8;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    color: #34465A;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(175, 196, 216, 0.42);
+  box-shadow: 0 10px 35px -12px rgba(52, 70, 90, 0.08);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(175, 196, 216, 0.35);
+  box-shadow: 0 12px 32px -14px rgba(52, 70, 90, 0.08);
+}
+
+.soft-card {
+  background: #FFFFFF;
+  border: 1px solid rgba(175, 196, 216, 0.36);
+  box-shadow: 0 12px 30px -14px rgba(52, 70, 90, 0.07);
+}
+
+/* Leaflet map container tweaks to match soft blue-grey aesthetic */
+.leaflet-container {
+  font-family: var(--font-sans);
+  background: #E8EDF2;
+  z-index: 10;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 18px !important;
+  box-shadow: 0 14px 32px -10px rgba(52, 70, 90, 0.18) !important;
+  border: 1px solid rgba(175, 196, 216, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora-motion {
+    animation: none !important;
+    transform: none !important;
+  }
+}

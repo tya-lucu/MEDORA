@@ -1,0 +1,6 @@
+{
+  "name": "MEDORA — Platform Booking Kesehatan Serang",
+  "description": "Platform pemesanan layanan kesehatan online untuk wilayah Kota Serang dan Kabupaten Serang, Banten. Your Health Deserves Better Care.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

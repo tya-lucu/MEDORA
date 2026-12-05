@@ -1,0 +1,570 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Profil pengguna terdaftar (Pasien atau Admin) beserta data kontak pribadi.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 150
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "address": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "role": {
+          "type": "string",
+          "enum": ["patient", "admin"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "name", "email", "role", "createdAt", "updatedAt"]
+    },
+    "AdminEntry": {
+      "title": "AdminEntry",
+      "description": "Daftar pengguna dengan hak akses Administrator tepercaya.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 150
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "name", "createdAt"]
+    },
+    "HealthFacility": {
+      "title": "HealthFacility",
+      "description": "Fasilitas kesehatan di Kota Serang dan Kabupaten Serang, Banten.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 150
+        },
+        "type": {
+          "type": "string",
+          "enum": ["Rumah Sakit", "Klinik Umum", "Klinik Gigi", "Laboratorium", "Puskesmas"]
+        },
+        "region": {
+          "type": "string",
+          "enum": ["Kota Serang", "Kabupaten Serang"]
+        },
+        "district": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "address": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 350
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "hours": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "lat": {
+          "type": "number"
+        },
+        "lng": {
+          "type": "number"
+        },
+        "serviceCategories": {
+          "type": "array"
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "isVerified": {
+          "type": "boolean"
+        },
+        "isDemoData": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "name", "type", "region", "district", "address", "lat", "lng", "isVerified", "isDemoData", "createdAt", "updatedAt"]
+    },
+    "HealthService": {
+      "title": "HealthService",
+      "description": "Layanan kesehatan yang tersedia pada jaringan fasilitas MEDORA Serang.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "Konsultasi Umum",
+            "Dokter Gigi",
+            "Dokter Anak",
+            "Spesialis Kulit",
+            "Spesialis Jantung",
+            "Kesehatan Mental",
+            "Pemeriksaan Laboratorium",
+            "Konsultasi Spesialis Lainnya"
+          ]
+        },
+        "description": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 600
+        },
+        "price": {
+          "type": "number"
+        },
+        "facilityIds": {
+          "type": "array"
+        },
+        "iconName": {
+          "type": "string",
+          "maxLength": 50
+        },
+        "isDemoData": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "name", "category", "description", "price", "facilityIds", "iconName", "isDemoData", "createdAt", "updatedAt"]
+    },
+    "Doctor": {
+      "title": "Doctor",
+      "description": "Profil dokter praktik (berlabel Data Demo bila bersifat contoh) yang terhubung dengan fasilitas kesehatan.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "specialty": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "experienceYears": {
+          "type": "number"
+        },
+        "rating": {
+          "type": "number"
+        },
+        "reviewCount": {
+          "type": "number"
+        },
+        "education": {
+          "type": "string",
+          "maxLength": 250
+        },
+        "bio": {
+          "type": "string",
+          "maxLength": 800
+        },
+        "facilityId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "facilityName": {
+          "type": "string",
+          "maxLength": 150
+        },
+        "address": {
+          "type": "string",
+          "maxLength": 350
+        },
+        "region": {
+          "type": "string",
+          "enum": ["Kota Serang", "Kabupaten Serang"]
+        },
+        "serviceCategories": {
+          "type": "array"
+        },
+        "consultationFee": {
+          "type": "number"
+        },
+        "photoUrl": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "isDemoData": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "name", "specialty", "experienceYears", "facilityId", "facilityName", "region", "serviceCategories", "consultationFee", "isDemoData", "createdAt", "updatedAt"]
+    },
+    "DoctorSchedule": {
+      "title": "DoctorSchedule",
+      "description": "Jadwal praktik dokter per hari dan slot waktu yang tersedia.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "doctorId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "facilityId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "dayOfWeek": {
+          "type": "string",
+          "enum": ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu", "Minggu"]
+        },
+        "timeSlots": {
+          "type": "array"
+        },
+        "isActive": {
+          "type": "boolean"
+        },
+        "isDemoData": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "doctorId", "facilityId", "dayOfWeek", "timeSlots", "isActive", "isDemoData", "createdAt", "updatedAt"]
+    },
+    "SlotLock": {
+      "title": "SlotLock",
+      "description": "Pengunci slot jadwal atomik untuk mencegah pemesanan ganda pada dokter, tanggal, dan jam yang sama.",
+      "type": "object",
+      "properties": {
+        "doctorId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "date": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "maxLength": 10
+        },
+        "timeSlot": {
+          "type": "string",
+          "maxLength": 10
+        },
+        "bookingId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "lockedBy": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["locked"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["doctorId", "date", "timeSlot", "bookingId", "lockedBy", "status", "createdAt"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "Data pemesanan konsultasi pasien yang terhubung dengan fasilitas, layanan, dokter, dan kunci slot.",
+      "type": "object",
+      "properties": {
+        "bookingCode": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "patientId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "patientName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "patientPhone": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 30
+        },
+        "patientEmail": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 150
+        },
+        "facilityId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "facilityName": {
+          "type": "string",
+          "maxLength": 150
+        },
+        "facilityAddress": {
+          "type": "string",
+          "maxLength": 350
+        },
+        "serviceId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "serviceName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "doctorId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "doctorName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "date": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "maxLength": 10
+        },
+        "timeSlot": {
+          "type": "string",
+          "maxLength": 10
+        },
+        "lockId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "fee": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Menunggu Konfirmasi", "Dikonfirmasi", "Selesai", "Dibatalkan"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "bookingCode",
+        "patientId",
+        "patientName",
+        "patientPhone",
+        "patientEmail",
+        "facilityId",
+        "facilityName",
+        "facilityAddress",
+        "serviceId",
+        "serviceName",
+        "doctorId",
+        "doctorName",
+        "date",
+        "timeSlot",
+        "lockId",
+        "fee",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Ulasan dan testimoni pasien terhadap layanan atau dokter.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "doctorId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "facilityId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "patientId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "patientName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "patientRole": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "rating": {
+          "type": "number"
+        },
+        "comment": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 500
+        },
+        "isDemoData": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "patientId", "patientName", "rating", "comment", "isDemoData", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "Profil pengguna pribadi dan peran akun (patient atau admin)."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminEntry" },
+      "description": "Dokumen verifikasi hak akses administrator."
+    },
+    "/facilities/{facilityId}": {
+      "schema": { "$ref": "#/entities/HealthFacility" },
+      "description": "Direktori fasilitas kesehatan terverifikasi di Kota dan Kabupaten Serang."
+    },
+    "/services/{serviceId}": {
+      "schema": { "$ref": "#/entities/HealthService" },
+      "description": "Daftar layanan kesehatan dan kategori konsultasi."
+    },
+    "/doctors/{doctorId}": {
+      "schema": { "$ref": "#/entities/Doctor" },
+      "description": "Daftar profil dokter dan tempat praktik."
+    },
+    "/schedules/{scheduleId}": {
+      "schema": { "$ref": "#/entities/DoctorSchedule" },
+      "description": "Jadwal praktik dokter per hari dan slot jam."
+    },
+    "/slotLocks/{lockId}": {
+      "schema": { "$ref": "#/entities/SlotLock" },
+      "description": "Pengunci atomik untuk mencegah double booking."
+    },
+    "/bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/Booking" },
+      "description": "Transaksi booking konsultasi antara pasien, dokter, layanan, dan faskes."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Testimoni dan ulasan pasien."
+    }
+  }
+}
